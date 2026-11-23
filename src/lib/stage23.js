@@ -1,21 +1,21 @@
 /* 23 GRAMS — 홈 런웨이 엔진. mount(stageEl, {mode, loopSeconds, healSeconds, debug, paused, getPanel, onSelect})
 CHARS: video = 투명 배경 걷는 영상(webm), photo = flood에 쓰는 가죽 사진. */
-const W = 1280, H = 720, N = 5, BASE_H = 432, BASE_W = 180;
+const W = 1280, H = 720, N = 5, BASE_H = 432, BASE_W = 248; // 248 = 432 × (862/1500), 인물 영상 캔버스 비율
 const LINE = 0.5;
 const UP = 0.5;
 const CHARS = [
-  { id: '01', href: '/album', photo: '/leathers/leather_album.png', body: '#780000', video: '/walkers/album_walker.webm', leather: { type: 0, color: [.03, .03, .034], gloss: 1.0, bump: 30 } },
-  { id: '02', href: '/project', photo: '/leathers/leather_project.png', body: '#939100', video: '/walkers/album_walker.webm', leather: { type: 1, color: [.27, .035, .04], gloss: .35, bump: 2.5 } },
-  { id: '03', href: '/location', photo: '/leathers/leather_location.png', noFlood: false, body: '#009552', video: '/walkers/album_walker.webm', leather: { type: 2, color: [.13, .085, .06], gloss: .5, bump: 5 } },
-  { id: '04', href: '/lookbook', photo: '/leathers/leather_lookbook.png', body: '#00458a', video: '/walkers/album_walker.webm', leather: { type: 3, color: [.095, .1, .105], gloss: .6, bump: 4 } },
-  { id: '05', href: '/archive', photo: '/leathers/leather_archive.png', noFlood: true, body: '#8d008f', video: '/walkers/album_walker.webm', leather: { type: 4, color: [.024, .024, .027], gloss: .75, bump: 12 } },
+  { id: '01', href: '/album', photo: '/leathers/leather_album.png', body: '#780000', video: '/walkers/walker01.webm', leather: { type: 0, color: [.03, .03, .034], gloss: 1.0, bump: 30 } },
+  { id: '02', href: '/project', photo: '/leathers/leather_project.png', body: '#939100', video: '/walkers/walker02.webm', leather: { type: 1, color: [.27, .035, .04], gloss: .35, bump: 2.5 } },
+  { id: '03', href: '/location', photo: '/leathers/leather_location.png', noFlood: false, body: '#009552', video: '/walkers/walker03.webm', leather: { type: 2, color: [.13, .085, .06], gloss: .5, bump: 5 } },
+  { id: '04', href: '/lookbook', photo: '/leathers/leather_lookbook.png', body: '#00458a', video: '/walkers/walker04.webm', leather: { type: 3, color: [.095, .1, .105], gloss: .6, bump: 4 } },
+  { id: '05', href: '/archive', photo: '/leathers/leather_archive.png', noFlood: true, body: '#8d008f', video: '/walkers/walker05.webm', leather: { type: 4, color: [.024, .024, .027], gloss: .75, bump: 12 } },
 ];
 const MIN_S = 0.2; // 왼쪽 끝 크기 (작을수록 멀어 보임)
 const MAX_S = 2.9; // 오른쪽 끝 크기 (1.65를 넘으면 위아래가 살짝 잘림)
 const PERSP = 1.0; // 원근 가속 정도 (0~1, 클수록 오른쪽에서 확 다가옴)
 const GROW = 1.3; // 클수록 왼쪽은 작게 유지되고 오른쪽에서 확 커짐
 const SPREAD = 1.3; // 클수록 사람 사이 간격이 넓어짐
-const REPEAT = 1.2; // 보이는 인원 수
+const REPEAT = 1; // 인원 반복 배수 (1 = 5명, 1보다 크면 같은 사람이 두 번 나옴)
 const WALKERS = CHARS.length * REPEAT;
 const WALK_RATE = 1.15; // 걷는 속도
 
