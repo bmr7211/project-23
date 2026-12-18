@@ -32,7 +32,7 @@ export const OBJECTS = [
     title: 'Main Synth',
     audio: '/audio/main_synth.mp3'
   },
-  { id: 'o7', type: 'leather',
+  { id: 'o7', type: 'vocoder',
     x: -2.0, size: 3.2, rotY: 0,
     title: 'Main Vocal',
     audio: '/audio/main_vocal.mp3'

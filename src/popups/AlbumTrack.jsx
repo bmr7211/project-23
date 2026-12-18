@@ -21,8 +21,12 @@ export default function AlbumTrack({ track, onBack }) {
   const [time, setTime] = useState(0);
   const [hover, setHover] = useState(false);
 
-  // 페이지 닫을 때 음악 끄기
-  useEffect(() => () => audioRef.current?.pause(), []);
+  // 페이지 열리면 바로 재생, 닫을 때 끄기
+  useEffect(() => {
+    const a = audioRef.current;
+    a.play().catch(() => {}); // 브라우저가 막으면 그래픽 클릭으로 재생
+    return () => a.pause();
+  }, []);
 
   // 구 클릭 : 재생/정지
   const toggle = (e) => {

@@ -7,8 +7,8 @@ const CHARS = [
   { id: '01', href: '/album', photo: '/leathers/leather_album.png', body: '#780000', video: '/walkers/walker_01.webm', leather: { type: 0, color: [.03, .03, .034], gloss: 1.0, bump: 30 } },
   { id: '02', href: '/project', photo: '/leathers/leather_project.png', body: '#939100', video: '/walkers/walker_02.webm', leather: { type: 1, color: [.27, .035, .04], gloss: .35, bump: 2.5 } },
   { id: '03', href: '/location', photo: '/leathers/leather_location.png', noFlood: false, body: '#009552', video: '/walkers/walker_03.webm', leather: { type: 2, color: [.13, .085, .06], gloss: .5, bump: 5 } },
-  { id: '04', href: '/lookbook', photo: '/leathers/leather_lookbook.png', body: '#00458a', video: '/walkers/walker_04.webm', leather: { type: 3, color: [.095, .1, .105], gloss: .6, bump: 4 } },
-  { id: '05', href: '/archive', photo: '/leathers/leather_archive.png', noFlood: true, body: '#8d008f', video: '/walkers/walker04_ex.webm', leather: { type: 4, color: [.024, .024, .027], gloss: .75, bump: 12 } },
+  { id: '04', href: '/lookbook', photo: '/leathers/leather_lookbook.png', body: '#00458a', video: '/walkers/walker04_ex.webm', leather: { type: 3, color: [.095, .1, .105], gloss: .6, bump: 4 } },
+  { id: '05', href: '/archive', photo: '/leathers/leather_archive.png', noFlood: true, body: '#8d008f', video: '/walkers/walker_05.webm', leather: { type: 4, color: [.024, .024, .027], gloss: .75, bump: 12 } },
 ];
 const MIN_S = 0.2; // 왼쪽 끝 크기 (작을수록 멀어 보임)
 const MAX_S = 2.9; // 오른쪽 끝 크기 (1.65를 넘으면 위아래가 살짝 잘림)
@@ -213,7 +213,8 @@ const inAreaA = (a, m) => Math.abs(m.x - a.cx) < a.rx && Math.abs(m.y - a.cy) < 
 const zoneArea = () => { const l = zoneEl ? zoneEl.offsetLeft : W * .37, t = zoneEl ? zoneEl.offsetTop : H * .08, w = zoneEl ? zoneEl.offsetWidth : W * .26, h = zoneEl ? zoneEl.offsetHeight : H * .84; return { cx: l + w / 2, cy: t + h / 2, rx: w / 2, ry: h / 2 }; };
 
 // 모든 인물 영상을 같은 시계에 맞추기
-const SYNC_TOL = 0.1;
+const SYNC_TOL = 0.03; // 이 안이면 그대로 재생
+const SYNC_HARD = 0.5; // 이보다 크게 어긋나면 위치를 옮김
 const syncWalk = (v, sec) => {
   if (v.readyState < 2 || !v.duration) return;
   if (v.paused && !v._retry) { // 멈췄으면 다시 틀기
@@ -225,7 +226,13 @@ const syncWalk = (v, sec) => {
   let diff = v.currentTime - target;
   if (diff > d / 2) diff -= d;
   if (diff < -d / 2) diff += d;
-  if (Math.abs(diff) > SYNC_TOL) v.currentTime = target;
+  if (v.seeking) return;
+  if (Math.abs(diff) > SYNC_HARD) { // 크게 어긋났을 때만 위치를 옮기기 (처음 맞출 때 등)
+    v.currentTime = target; v.playbackRate = WALK_RATE; return;
+  }
+  // 조금 어긋났을 땐 위치를 옮기지 않고 속도를 살짝 바꿔서 따라잡기 (옮기면 디코딩을 다시 해서 버벅임)
+  const r = Math.abs(diff) < SYNC_TOL ? WALK_RATE : WALK_RATE * (1 - Math.max(-0.2, Math.min(0.2, diff * 0.8)));
+  if (Math.abs(v.playbackRate - r) > 0.01) v.playbackRate = r;
 };
 
 let raf, prev = performance.now();
