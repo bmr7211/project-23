@@ -9,9 +9,14 @@ import Model from '../objects/Model';
 import Wave from '../objects/Wave';
 import Morph from '../objects/Morph';
 import Swarm from '../objects/Swarm';
-import Bust from '../objects/Bust';
 import Balloons from '../objects/Balloons';
 import Splash from '../objects/Splash';
+import Kick from '../objects/Kick';
+import Snare from '../objects/Snare';
+import Hat from '../objects/Hat';
+import Bass from '../objects/Bass';
+import SpikeCube from '../objects/SpikeCube';
+import LeatherOrb from '../objects/LeatherOrb';
 
 // type 보고 오브제 모양 고르기 (새 종류는 여기에 case 추가)
 export default function AlbumShape({ o, view = 'track', audioRef }) {
@@ -44,8 +49,18 @@ export default function AlbumShape({ o, view = 'track', audioRef }) {
         );
     case 'swarm':
         return <Swarm size={o.size} count={o.count} color={o.color} seed={o.id} />;
-    case 'bust': 
-        return <Bust size={o.size} />;
+    case 'kick':
+        return <Kick size={o.size} audioRef={audioRef} />;
+    case 'snare':
+        return <Snare size={o.size} color={o.color} seed={o.id} audioRef={audioRef} view={view} />;
+    case 'hat':
+        return <Hat size={o.size} seed={o.seed} audioRef={audioRef} />;
+    case 'bass':
+        return <Bass size={o.size} color={o.color} seed={o.id} audioRef={audioRef} view={view} />;
+    case 'spikes':
+        return <SpikeCube size={o.size} seed={o.id} audioRef={audioRef} />;
+    case 'leather':
+        return <LeatherOrb size={o.size} color={o.color} audioRef={audioRef} />;
     case 'splash':
         return <Splash size={o.size} color={o.color} seed={o.id} audioRef={audioRef} view={view} />;
     case 'balloons':

@@ -25,7 +25,8 @@ export default function AlbumTrack({ track, onBack }) {
   useEffect(() => () => audioRef.current?.pause(), []);
 
   // 구 클릭 : 재생/정지
-  const toggle = () => {
+  const toggle = (e) => {
+    e.stopPropagation(); // 오브제와 투명 구가 겹쳐 있어도 한 번만 (두 번 눌리면 재생 → 바로 정지됨)
     const a = audioRef.current;
     if (a.paused) a.play().catch(() => {}); // 파일 없으면 무시
     else a.pause();
